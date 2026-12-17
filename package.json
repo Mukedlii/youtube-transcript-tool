@@ -1,0 +1,1 @@
+{"description":"Free YouTube Transcript Generator — static page + one serverless function backed by the youtube-transcript-bulk Apify actor.","engines":{"node":">=18"},"name":"free-youtube-transcript-tool","private":true,"scripts":{"dev":"node dev-server.mjs"},"type":"module","version":"1.0.0"}

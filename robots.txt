@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# TODO before launch: replace with the real domain
+Sitemap: https://your-domain-here.com/sitemap.xml

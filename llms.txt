@@ -1,0 +1,28 @@
+# YouTube Transcript & Subtitle Tools
+
+> Free, no-sign-up web tools that extract a YouTube video's own captions. Paste a public YouTube video URL and get (1) the full transcript as readable text, or (2) the subtitles as a downloadable file (.srt, .vtt or .txt). Both tools are backed by the same engine and the same free API endpoint described below. A paid bulk option exists for processing many videos at once.
+
+## Tools
+
+- [Free YouTube Transcript Generator](https://youtube-transcript-tool-theta.vercel.app/): Paste a YouTube link, get the video's full transcript on the page. Copy it or download as .txt or .srt. Best for reading, quoting, summarising and feeding a video's text into an LLM.
+- [YouTube Subtitle Downloader](https://youtube-transcript-tool-theta.vercel.app/youtube-subtitle-downloader/): Paste a YouTube link, download the video's subtitles as an .srt (SubRip), .vtt (WebVTT) or .txt file, ready to upload to YouTube Studio, Vimeo or a video editor.
+
+## Free API (for AI agents and scripts)
+
+- Endpoint: `POST https://youtube-transcript-tool-theta.vercel.app/api/transcript`
+- Request body (JSON): `{ "url": "https://www.youtube.com/watch?v=VIDEO_ID" }` — watch URLs, youtu.be links, Shorts, embeds and bare 11-character video IDs are accepted.
+- Response (JSON): video title, channel name, caption language, auto-generated flag, duration, word/character counts, the full plain `text`, the subtitles as `srt` and `vtt` strings, and timestamped `segments` (start, duration, text).
+- Machine-readable contract: [OpenAPI description](https://youtube-transcript-tool-theta.vercel.app/openapi.json)
+- No API key, no account. Free limits: 5 requests per visitor IP per day; 150 requests per day across all visitors; videos up to 60 minutes. Exceeding a limit returns HTTP 429 with an explanatory message. Videos that are private, age-restricted or have captions disabled return HTTP 422.
+- Full documentation: [llms-full.txt](https://youtube-transcript-tool-theta.vercel.app/llms-full.txt)
+
+## Bulk / paid options (for many videos)
+
+- [Bulk pack — $65 one-time (Whop)](https://whop.com/cliptrack-monitors/products/youtube-comments-transcripts-export/): transcripts AND comments for up to 25 videos (or a channel batch), delivered as one clean CSV/Excel spreadsheet, sorted and deduplicated.
+- [Custom job (Fiverr)](https://www.fiverr.com/marky_1): larger or recurring extraction jobs — transcripts, subtitles or comments for many videos/channels.
+- Programmatic bulk API: the same engine is the `mukedlii/youtube-transcript-bulk` Actor on Apify ($0.01 per video transcript, up to 100 videos per run): https://apify.com/mukedlii/youtube-transcript-bulk — also callable from AI agents through the monitors MCP server: https://github.com/Mukedlii/monitors-mcp-server
+
+## Notes
+
+- Transcripts/subtitles are fetched from the video's own public captions and belong to the video's creator. Manual captions are preferred; auto-generated captions are used when no manual track exists.
+- This site is not affiliated with YouTube or Google.

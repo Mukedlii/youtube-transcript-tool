@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Subtitle Downloader — Download Subtitles as SRT, VTT or TXT (Free)</title>
+<meta name="description" content="Free YouTube subtitle downloader: paste a video link and download its subtitles as an .srt, .vtt or .txt file. Works with manual and auto-generated captions. No sign-up, no install.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://youtube-transcript-tool-theta.vercel.app/youtube-subtitle-downloader/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Subtitle Downloader — SRT, VTT & TXT">
+<meta property="og:description" content="Paste a YouTube link and download the video's subtitles as .srt, .vtt or .txt. Free, no sign-up.">
+<meta property="og:url" content="https://youtube-transcript-tool-theta.vercel.app/youtube-subtitle-downloader/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="YouTube Subtitle Downloader — Free SRT / VTT / TXT">
+<meta name="twitter:description" content="Download any YouTube video's subtitles as a ready-to-use .srt, .vtt or .txt file. Free, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="describedby" href="/openapi.json" type="application/json">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable tool description (llms.txt)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YouTube Subtitle Downloader",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Paste a YouTube video link and download the video's subtitles as an .srt, .vtt or .txt file. Works with manually created and auto-generated captions. No sign-up required.",
+  "url": "https://youtube-transcript-tool-theta.vercel.app/youtube-subtitle-downloader/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to download subtitles from a YouTube video",
+  "description": "Download the subtitles (captions) of any public YouTube video as an SRT, VTT or TXT file in three steps, without installing anything.",
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Copy the video link",
+      "text": "Open the video on YouTube and copy its URL from the address bar or the Share button." },
+    { "@type": "HowToStep", "position": 2, "name": "Paste it into the downloader",
+      "text": "Paste the link into the box on this page and click Download Subtitles. The tool fetches the video's caption track." },
+    { "@type": "HowToStep", "position": 3, "name": "Save your format",
+      "text": "Download the subtitles as .srt (for YouTube, Vimeo and most editors), .vtt (for web players) or .txt (plain text without timestamps)." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I download subtitles from a YouTube video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Copy the video's URL, paste it into the box on this page and click Download Subtitles. Then save the subtitles as an .srt, .vtt or .txt file. No account or software is needed." } },
+    { "@type": "Question", "name": "What is the difference between SRT, VTT and TXT subtitles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "SRT is the most widely supported subtitle format — YouTube, Vimeo, VLC and most video editors accept it. VTT (WebVTT) is the standard for HTML5 web players. TXT is the same subtitle text without timestamps, useful for reading, quoting or feeding into other tools." } },
+    { "@type": "Question", "name": "Can I download auto-generated YouTube subtitles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. If the video has manually created captions, those are used; otherwise the tool downloads YouTube's auto-generated captions. Videos whose creator disabled captions have no subtitle track to download." } },
+    { "@type": "Question", "name": "Is this subtitle downloader free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — up to 5 videos per day, free, with no sign-up. If you need subtitles or transcripts for dozens of videos at once, a paid bulk pack delivers them as one spreadsheet." } },
+    { "@type": "Question", "name": "Can I upload the downloaded SRT file to my own video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. An .srt file downloaded here can be uploaded in YouTube Studio (Subtitles → Add language → Upload file) or attached in Vimeo and most editing software. Note that a video's captions belong to its creator — only reuse them where you have the right to do so." } },
+    { "@type": "Question", "name": "Which videos are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any public YouTube video with captions, up to 60 minutes long on the free tier — including Shorts and live-stream replays. Private, age-restricted or caption-disabled videos are not supported." } }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --border: #262b36;
+    --text: #e8eaf0; --muted: #9aa3b2; --accent: #ff4e45; --accent2: #4f8cff;
+    --ok: #2fbf71;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align: center; padding: 40px 0 8px; }
+  h1 { font-size: 2rem; margin: 0 0 10px; line-height: 1.2; }
+  h1 .red { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+  .tool { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-top: 28px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="url"] { flex: 1 1 320px; padding: 13px 14px; font-size: 1rem; border-radius: 10px;
+    border: 1px solid var(--border); background: #0d0f13; color: var(--text); }
+  input[type="url"]:focus { outline: 2px solid var(--accent2); border-color: transparent; }
+  button { padding: 13px 22px; font-size: 1rem; font-weight: 600; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  button.secondary { background: #232833; color: var(--text); border: 1px solid var(--border); font-weight: 500; }
+  button.primary-dl { background: var(--ok); }
+  .hint { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+  .error { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: #3a1d1d; border: 1px solid #6e2b2b; color: #ffb4ae; font-size: .95rem; }
+  .result { display: none; margin-top: 18px; }
+  .meta { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+  .meta strong { color: var(--text); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .actions button { padding: 9px 16px; font-size: .92rem; }
+  #subtitlePreview { width: 100%; min-height: 260px; padding: 14px; border-radius: 10px; resize: vertical;
+    border: 1px solid var(--border); background: #0d0f13; color: var(--text); font-size: .9rem; line-height: 1.55;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .upsell { margin-top: 28px; border: 1px solid var(--accent2); background: linear-gradient(180deg, #16202f, #141922);
+    border-radius: 14px; padding: 20px; }
+  .upsell h2 { margin: 0 0 6px; font-size: 1.25rem; }
+  .upsell p { color: var(--muted); margin: 0 0 14px; }
+  .upsell .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .upsell a { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .upsell a.primary { background: var(--accent2); color: #fff; }
+  .upsell a.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  section { margin-top: 44px; }
+  h2.sec { font-size: 1.35rem; margin-bottom: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .step .n { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+  .step p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
+  .formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .fmt { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .fmt strong { font-size: 1.05rem; }
+  .fmt p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  .related { margin-top: 44px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .related a { color: var(--accent2); font-weight: 600; }
+  footer { margin-top: 52px; color: var(--muted); font-size: .85rem; text-align: center; }
+  footer a { color: var(--muted); }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent;
+    border-radius: 50%; vertical-align: -2px; margin-right: 8px; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1><span class="red">YouTube Subtitle</span> Downloader</h1>
+    <p class="sub">Paste any YouTube link and download the video's subtitles as an
+      <strong>.srt</strong>, <strong>.vtt</strong> or <strong>.txt</strong> file.
+      No sign-up, no install.</p>
+  </header>
+
+  <div class="tool">
+    <form id="form" class="row">
+      <input type="url" id="url" placeholder="https://www.youtube.com/watch?v=…" required
+             inputmode="url" autocomplete="off" spellcheck="false">
+      <button type="submit" id="go">Download Subtitles</button>
+    </form>
+    <div class="hint">Free: 5 videos per day · Videos up to 60 minutes · Works with watch links, youtu.be, Shorts and video IDs · Manual and auto-generated captions.</div>
+    <div class="error" id="error"></div>
+
+    <div class="result" id="result">
+      <div class="meta" id="meta"></div>
+      <div class="actions">
+        <button type="button" class="primary-dl" id="dlSrt">⬇ Download .srt</button>
+        <button type="button" class="secondary" id="dlVtt">⬇ Download .vtt</button>
+        <button type="button" class="secondary" id="dlTxt">⬇ Download .txt</button>
+        <button type="button" class="secondary" id="copyBtn">📋 Copy subtitles</button>
+      </div>
+      <textarea id="subtitlePreview" readonly aria-label="Subtitle preview (SRT format)"></textarea>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec">How to download YouTube subtitles</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><strong>Copy the video link</strong>
+        <p>Open the video on YouTube and copy its URL from the address bar or the Share button.</p></div>
+      <div class="step"><div class="n">2</div><strong>Paste it above</strong>
+        <p>Drop the link into the box and hit Download Subtitles. We fetch the video's caption track for you.</p></div>
+      <div class="step"><div class="n">3</div><strong>Save your format</strong>
+        <p>Download .srt for YouTube, Vimeo and most editors, .vtt for web players, or .txt for plain text.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Which subtitle format do you need?</h2>
+    <div class="formats">
+      <div class="fmt"><strong>.srt (SubRip)</strong>
+        <p>The universal subtitle format. Upload it to YouTube Studio, Vimeo, Facebook or any video editor (Premiere, CapCut, DaVinci Resolve) — timestamps included.</p></div>
+      <div class="fmt"><strong>.vtt (WebVTT)</strong>
+        <p>The web standard for HTML5 video players and web courses. Same timings as SRT, in the format browsers and e-learning platforms expect.</p></div>
+      <div class="fmt"><strong>.txt (plain text)</strong>
+        <p>The subtitle text with no timestamps — for reading, quoting, translating, or pasting into documents and AI tools.</p></div>
+    </div>
+  </section>
+
+  <div class="upsell">
+    <h2>Need subtitles or transcripts for 25+ videos at once?</h2>
+    <p>Downloading one by one is fine for a video or two. For a whole channel or a research
+      batch, get full transcripts <em>and</em> comments for up to 25 videos delivered as one
+      clean CSV / Excel file, sorted and deduplicated.</p>
+    <div class="links">
+      <a class="primary" href="https://whop.com/cliptrack-monitors/products/youtube-comments-transcripts-export/" target="_blank" rel="noopener">Get the bulk pack — $65 one-time</a>
+      <a class="ghost" href="https://www.fiverr.com/marky_1" target="_blank" rel="noopener">Order a custom job on Fiverr</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec">Frequently asked questions</h2>
+    <details><summary>How do I download subtitles from a YouTube video?</summary>
+      <p>Copy the video's URL, paste it into the box on this page and click Download Subtitles. Then save the subtitles as an .srt, .vtt or .txt file. No account or software is needed.</p></details>
+    <details><summary>What is the difference between SRT, VTT and TXT subtitles?</summary>
+      <p>SRT is the most widely supported subtitle format — YouTube, Vimeo, VLC and most video editors accept it. VTT (WebVTT) is the standard for HTML5 web players. TXT is the same subtitle text without timestamps, useful for reading, quoting or feeding into other tools.</p></details>
+    <details><summary>Can I download auto-generated YouTube subtitles?</summary>
+      <p>Yes. If the video has manually created captions, those are used; otherwise the tool downloads YouTube's auto-generated captions. Videos whose creator disabled captions have no subtitle track to download.</p></details>
+    <details><summary>Is this subtitle downloader free?</summary>
+      <p>Yes — up to 5 videos per day, free, with no sign-up. If you need subtitles or transcripts for dozens of videos at once, a paid bulk pack delivers them as one spreadsheet.</p></details>
+    <details><summary>Can I upload the downloaded SRT file to my own video?</summary>
+      <p>Yes. An .srt file downloaded here can be uploaded in YouTube Studio (Subtitles → Add language → Upload file) or attached in Vimeo and most editing software. Note that a video's captions belong to its creator — only reuse them where you have the right to do so.</p></details>
+    <details><summary>Which videos are supported?</summary>
+      <p>Any public YouTube video with captions, up to 60 minutes long on the free tier — including Shorts and live-stream replays. Private, age-restricted or caption-disabled videos are not supported.</p></details>
+  </section>
+
+  <div class="related">
+    <strong>Just need the text, not a subtitle file?</strong>
+    Use our <a href="/">Free YouTube Transcript Generator</a> — same engine, with the full
+    transcript on one page, ready to copy or download as .txt / .srt.
+  </div>
+
+  <footer>
+    Subtitles are fetched from the video's own public captions and belong to the video's creator.
+    This tool is not affiliated with YouTube or Google. ·
+    <a href="/llms.txt">Machine-readable description (llms.txt)</a> ·
+    <a href="/openapi.json">API description (OpenAPI)</a>
+  </footer>
+</div>
+
+<script>
+  const form = document.getElementById('form');
+  const urlInput = document.getElementById('url');
+  const goBtn = document.getElementById('go');
+  const errorBox = document.getElementById('error');
+  const resultBox = document.getElementById('result');
+  const metaBox = document.getElementById('meta');
+  const previewBox = document.getElementById('subtitlePreview');
+  let lastData = null;
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+  }
+  function hideError() { errorBox.style.display = 'none'; }
+
+  function fmtDuration(sec) {
+    sec = Math.round(sec || 0);
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function download(name, content, type) {
+    const blob = new Blob([content], { type: type || 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+  }
+
+  function safeName(s) {
+    return (s || 'subtitles').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60) || 'subtitles';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideError();
+    resultBox.style.display = 'none';
+    goBtn.disabled = true;
+    goBtn.innerHTML = '<span class="spinner"></span>Fetching…';
+    try {
+      const res = await fetch('/api/transcript', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: urlInput.value.trim() })
+      });
+      const data = await res.json();
+      if (!data.ok) { showError(data.error || 'Something went wrong. Please try again.'); return; }
+      lastData = data;
+      metaBox.innerHTML = '';
+      const title = document.createElement('strong');
+      title.textContent = data.title || 'Untitled video';
+      metaBox.appendChild(title);
+      const bits = [];
+      if (data.authorName) bits.push('by ' + data.authorName);
+      if (data.durationSeconds) bits.push(fmtDuration(data.durationSeconds));
+      if (data.segments) bits.push(data.segments.length.toLocaleString() + ' subtitle cues');
+      if (data.language) bits.push('captions: ' + data.language + (data.isGenerated ? ' (auto-generated)' : ''));
+      if (bits.length) metaBox.appendChild(document.createTextNode(' — ' + bits.join(' · ')));
+      previewBox.value = data.srt;
+      resultBox.style.display = 'block';
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      showError('Network error — please check your connection and try again.');
+    } finally {
+      goBtn.disabled = false;
+      goBtn.textContent = 'Download Subtitles';
+    }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    if (!lastData) return;
+    try {
+      await navigator.clipboard.writeText(lastData.srt);
+      const b = document.getElementById('copyBtn');
+      const old = b.textContent;
+      b.textContent = '✓ Copied';
+      setTimeout(() => (b.textContent = old), 1500);
+    } catch { previewBox.select(); document.execCommand('copy'); }
+  });
+  document.getElementById('dlSrt').addEventListener('click', () => {
+    if (lastData) download(safeName(lastData.title) + '.srt', lastData.srt, 'application/x-subrip;charset=utf-8');
+  });
+  document.getElementById('dlVtt').addEventListener('click', () => {
+    if (lastData) download(safeName(lastData.title) + '.vtt', lastData.vtt, 'text/vtt;charset=utf-8');
+  });
+  document.getElementById('dlTxt').addEventListener('click', () => {
+    if (lastData) download(safeName(lastData.title) + '.txt', lastData.text);
+  });
+</script>
+</body>
+</html>

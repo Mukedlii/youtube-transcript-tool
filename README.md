@@ -1,9 +1,16 @@
-# Free YouTube Transcript Generator
+# Free YouTube Transcript Generator + Subtitle Downloader
 
-A free, no-sign-up web tool: paste a YouTube link → get the full transcript,
-copyable and downloadable as `.txt` or `.srt`. The page is also the top of a
-funnel — visitors who need bulk work are offered the paid pack (Whop) and a
-custom Fiverr service.
+Two free, no-sign-up web tools on one site and one engine:
+
+- `/` — **Transcript Generator**: paste a YouTube link → get the full
+  transcript, copyable and downloadable as `.txt` or `.srt`.
+- `/youtube-subtitle-downloader/` — **Subtitle Downloader**: paste a YouTube
+  link → download the subtitles as `.srt`, `.vtt` or `.txt` (added
+  2026-12-17; the subtitle keyword cluster measures ~27K searches/month
+  across its head terms, and small tool sites demonstrably rank for it).
+
+Both pages are the top of a funnel — visitors who need bulk work are offered
+the paid pack (Whop) and a custom Fiverr service.
 
 ## Architecture
 
@@ -18,20 +25,48 @@ Browser ──POST /api/transcript {url}──► serverless function
                                           └─ Provider 2 (fallback): direct caption-track
                                                fetch (watch page → captionTracks → timedtext)
                                           │
-                                          └─► { title, text, srt, segments, meta }
+                                          └─► { title, text, srt, vtt, segments, meta }
 ```
 
-- `index.html` — the whole frontend: one static file, no framework, inline
-  CSS/JS. Includes SEO meta, Open Graph tags, FAQ + WebApplication JSON-LD,
-  a How-it-works section and the upsell block.
+- `index.html` — the transcript tool frontend: one static file, no
+  framework, inline CSS/JS. Includes SEO meta, Open Graph tags,
+  WebApplication + FAQPage + HowTo JSON-LD, a How-it-works section, the
+  upsell block and a cross-link to the subtitle tool.
+- `youtube-subtitle-downloader/index.html` — the subtitle tool frontend,
+  same pattern: its own SEO meta, WebApplication + FAQPage + HowTo JSON-LD,
+  formats explainer, upsell block, cross-link back. Calls the same
+  `/api/transcript` endpoint and downloads the `srt` / `vtt` / `text`
+  fields.
 - `lib/core.js` — all backend logic (validation, rate limiting, both
-  providers, SRT building). Framework-agnostic: returns `{status, body}`.
+  providers, SRT + VTT building). Framework-agnostic: returns
+  `{status, body}`.
 - `api/transcript.js` — Vercel serverless adapter (deploy this **or** the
   Cloudflare one, not both).
 - `functions/api/transcript.js` — Cloudflare Pages Function adapter.
 - `dev-server.mjs` — local dev/test server (static files + the same core
   handler). `npm run dev` → http://localhost:8787
-- `sitemap.xml`, `robots.txt` — SEO basics.
+- `sitemap.xml`, `robots.txt` — SEO basics; robots.txt explicitly welcomes
+  AI crawlers (GPTBot, ClaudeBot, PerplexityBot, …).
+- `llms.txt`, `llms-full.txt` — machine-readable descriptions of both tools,
+  the free API and the bulk options, for LLM-based search and agents.
+- `openapi.json` — OpenAPI 3.1 contract for `POST /api/transcript`, served
+  at `/openapi.json` and linked from both pages (`rel="describedby"`).
+
+## AI discoverability
+
+The site is optimised to be found and cited by AI search (ChatGPT Search,
+Perplexity, Claude, …), not only by Google:
+
+- `/llms.txt` + `/llms-full.txt` — what the tools do, for whom, inputs and
+  outputs, limits, and the paid bulk links (Whop / Fiverr / Apify / MCP).
+- `/openapi.json` — the free endpoint as a machine-readable contract an
+  agent can call directly (no key; rate limits documented in the spec).
+- Full JSON-LD on both pages (WebApplication + FAQPage + HowTo), semantic
+  static HTML that reads fine with JavaScript disabled, and explicit
+  AI-crawler allowances in `robots.txt`.
+- The same engine is exposed to agents as the `get_youtube_transcripts` and
+  `download_youtube_subtitles` tools of the monitors MCP server
+  (github.com/Mukedlii/monitors-mcp-server, listed on Glama).
 
 ## Environment variables
 

@@ -1,0 +1,163 @@
+# YouTube Transcript & Subtitle Tools — Full Documentation
+
+Site: https://youtube-transcript-tool-theta.vercel.app/
+Machine-readable summary: https://youtube-transcript-tool-theta.vercel.app/llms.txt
+API contract (OpenAPI 3.1): https://youtube-transcript-tool-theta.vercel.app/openapi.json
+
+This site offers two free, no-sign-up tools that extract a YouTube video's own
+captions. Both are powered by the same engine and the same free API endpoint.
+
+=====================================================================
+TOOL 1 — Free YouTube Transcript Generator
+URL: https://youtube-transcript-tool-theta.vercel.app/
+=====================================================================
+
+What it does: the visitor pastes a YouTube video link and receives the
+video's full transcript as readable text on the page. The transcript can be
+copied with one click or downloaded as a .txt file or as .srt subtitles.
+
+Who it is for: students, researchers, journalists, content creators and AI
+users who need the spoken text of a video — for notes, quotes, summaries,
+translation, search or LLM/RAG input — without watching the video.
+
+How to use it:
+1. Copy the video's URL from YouTube (address bar or Share button).
+2. Paste it into the box on the page and click "Get Transcript".
+3. Read the transcript on the page, copy it, or download it as .txt or .srt.
+
+Supported inputs: watch URLs, youtu.be short links, Shorts, embed and live
+links, or a bare 11-character video ID. Any public video with captions, up to
+60 minutes long on the free tier. Manual captions are preferred; YouTube's
+auto-generated captions are used when no manual track exists. Private,
+age-restricted or caption-disabled videos have no transcript to extract.
+
+=====================================================================
+TOOL 2 — YouTube Subtitle Downloader
+URL: https://youtube-transcript-tool-theta.vercel.app/youtube-subtitle-downloader/
+=====================================================================
+
+What it does: the visitor pastes a YouTube video link and downloads the
+video's subtitles as a ready-to-use file in one of three formats:
+
+- .srt (SubRip) — the universal subtitle format. Upload to YouTube Studio
+  (Subtitles -> Add language -> Upload file), Vimeo, Facebook, VLC, or video
+  editors such as Premiere Pro, CapCut and DaVinci Resolve.
+- .vtt (WebVTT) — the standard for HTML5 web players and e-learning
+  platforms. Same timings as SRT in the format browsers expect.
+- .txt — the subtitle text without timestamps, for reading, quoting,
+  translating or pasting into documents and AI tools.
+
+Who it is for: video editors, course creators, translators and anyone who
+needs a video's caption track as a file rather than as on-screen text.
+
+How to use it:
+1. Copy the video's URL from YouTube.
+2. Paste it into the box on the page and click "Download Subtitles".
+3. Save the file in the format you need (.srt, .vtt or .txt).
+
+=====================================================================
+FREE API — FOR AI AGENTS AND SCRIPTS
+=====================================================================
+
+Endpoint: POST https://youtube-transcript-tool-theta.vercel.app/api/transcript
+Content-Type: application/json
+Authentication: none (no API key, no account).
+
+Request body:
+{
+  "url": "https://www.youtube.com/watch?v=UF8uR6Z6KLc"
+}
+
+Successful response (HTTP 200) — JSON fields:
+- ok: true
+- videoId: the 11-character YouTube video ID
+- title: video title
+- authorName: channel name
+- language: caption language code (e.g. "en")
+- isGenerated: true if the captions are auto-generated
+- durationSeconds: video duration derived from the captions
+- wordCount, charCount: size of the transcript
+- text: the full transcript as one plain-text string
+- srt: the subtitles as a SubRip (.srt) document
+- vtt: the subtitles as a WebVTT (.vtt) document, including the WEBVTT header
+- segments: array of { start, duration, text } in seconds
+
+Error responses — JSON { ok: false, error: "<message>" }:
+- HTTP 400: the value is not a recognisable YouTube video link.
+- HTTP 413: the video is longer than the free 60-minute limit.
+- HTTP 422: no transcript available (captions disabled, private,
+  age-restricted, or empty caption track).
+- HTTP 429: a free rate limit was reached.
+
+Free limits (enforced before any processing, per UTC day):
+- 5 requests per visitor IP per day.
+- 150 requests per day across all visitors.
+- 1 video per request; videos up to 60 minutes.
+
+=====================================================================
+BULK / PAID OPTIONS
+=====================================================================
+
+The free tools are deliberately one-video-at-a-time. For many videos:
+
+1. Bulk pack — $65 one-time, via Whop:
+   https://whop.com/cliptrack-monitors/products/youtube-comments-transcripts-export/
+   Transcripts AND comments for up to 25 videos (or a channel batch),
+   delivered as one clean CSV/Excel spreadsheet, sorted and deduplicated.
+
+2. Custom job — via Fiverr:
+   https://www.fiverr.com/marky_1
+   Larger or recurring extraction jobs: transcripts, subtitles or comments
+   for many videos or whole channels.
+
+3. Programmatic API — the engine is also published as an Apify Actor:
+   mukedlii/youtube-transcript-bulk, $0.01 per video transcript, up to 100
+   videos per run: https://apify.com/mukedlii/youtube-transcript-bulk
+   The same Actor is exposed to AI agents as the get_youtube_transcripts and
+   download_youtube_subtitles tools of the monitors MCP server:
+   https://github.com/Mukedlii/monitors-mcp-server
+
+=====================================================================
+FREQUENTLY ASKED QUESTIONS
+=====================================================================
+
+Q: How do I get the transcript of a YouTube video?
+A: Copy the video's URL, paste it into the Transcript Generator and click
+   Get Transcript. The full text appears in seconds; copy it or download it
+   as .txt or .srt.
+
+Q: How do I download subtitles from a YouTube video?
+A: Copy the video's URL, paste it into the Subtitle Downloader and click
+   Download Subtitles, then save the .srt, .vtt or .txt file.
+
+Q: Are these tools really free?
+A: Yes. Up to 5 videos per day per visitor, no account and no payment
+   details. Bulk work is offered as a paid pack (see above).
+
+Q: Does it work with auto-generated captions?
+A: Yes. Manual captions are used when they exist; otherwise YouTube's
+   auto-generated captions are downloaded. The response flags which kind
+   was used (isGenerated).
+
+Q: What is the difference between SRT, VTT and TXT?
+A: SRT is the most widely supported subtitle format (YouTube, Vimeo, VLC,
+   editors). VTT (WebVTT) is the HTML5 web-player standard. TXT is the same
+   text without timestamps.
+
+Q: Can I upload the downloaded SRT to my own video?
+A: Yes — YouTube Studio, Vimeo and most editors accept .srt uploads. Note
+   that a video's captions belong to its creator; reuse them only where you
+   have the right to do so.
+
+Q: Which videos are supported?
+A: Any public YouTube video with captions, up to 60 minutes on the free
+   tier, including Shorts and live-stream replays. Private, age-restricted
+   or caption-disabled videos are not supported.
+
+=====================================================================
+LEGAL NOTE
+=====================================================================
+
+Transcripts and subtitles are fetched from the video's own public captions
+and belong to the video's creator. This site is not affiliated with YouTube
+or Google.

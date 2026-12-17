@@ -65,10 +65,9 @@ on serverless); if a hard global limit is ever needed, swap the two Maps in
    `nodejs_compat` compatibility flag.
 4. Deploy.
 
-### Before launch — one find & replace
-`sitemap.xml`, `robots.txt` and the canonical/OG URLs in `index.html` use the
-placeholder `https://your-domain-here.com`. Replace it with the real domain
-in all three files.
+### Live domain
+The canonical/OG URLs in `index.html`, plus `sitemap.xml` and `robots.txt`,
+point to the live domain `https://youtube-transcript-tool-theta.vercel.app`.
 
 ## Upsell links (already wired into the page)
 
